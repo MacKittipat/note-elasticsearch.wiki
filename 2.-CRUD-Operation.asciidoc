@@ -60,6 +60,15 @@ PUT /megacorp/employee/1
 * We have to reindex or replace document instead
 * The `created` flag is set to `false`
 
+Partial update 
+
+----
+POST /megacorp/employee/1/_update
+{
+  "doc" : { ... }
+}
+----
+
 == Delete
 
 ----
