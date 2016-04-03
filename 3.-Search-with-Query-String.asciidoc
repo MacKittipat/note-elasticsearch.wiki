@@ -1,0 +1,21 @@
+= Query
+
+----
+GET /${INDEX}/${TYPE}/_search?q=${SEARCH_VALUE}
+
+GET /${INDEX}/${TYPE}/_search?q=${FIELD}:${SEARCH_VALUE}
+----
+
+= Example
+
+Query for employee type where document contain `Jane`
+
+----
+GET /megacorp/employee/_search?q=Jane
+----
+
+Query for employee type where `first_name` field contain `Jane`
+
+----
+GET /megacorp/employee/_search?q=first_name:Jane
+----
