@@ -21,3 +21,48 @@ POST /_search
 ** For Exact value search
 ** Quick to calculate 
 ** Easy to cache in memory
+
+= Query DSL
+
+== match_all
+
+----
+GET /test/test/_search
+{
+  "query": {
+    "match_all": {}
+  }
+}
+---- 
+
+== match
+
+----
+GET /test/test/_search
+{
+  "query": {
+    "match": {
+      "${FIELD}": "${VALUE}"
+    }
+  }
+}
+----
+
+= Filter DSL
+
+== term
+
+----
+GET /test/test/_search
+{
+  "query": {
+    "filtered": {
+      "filter": {
+        "term": {
+          "${FIELD}": "${VALUE}"
+        }
+      }
+    }
+  }
+}
+----
