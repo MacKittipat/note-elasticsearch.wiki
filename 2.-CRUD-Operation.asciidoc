@@ -11,13 +11,24 @@ ${HTTP_VERB} /${INDEX}/${TYPE}/${ID}
 
 ----
 PUT /megacorp/employee/1
-{
-    "first_name" : "John",
-    "last_name" :  "Smith",
-    "age" :        25,
-    "about" :      "I love to go rock climbing",
-    "interests": [ "sports", "music" ]
-}
+{ ... }
+----
+
+Auto generate ID
+
+----
+POST /megacorp/employee/
+{ ... }
+----
+
+Make sure that document will be created instead of update it
+
+----
+PUT /megacorp/employee/1?op_type=create
+{ ... }
+
+PUT /megacorp/employee/1/_create
+{ ... }
 ----
 
 == Retrieve
@@ -26,3 +37,31 @@ PUT /megacorp/employee/1
 GET /megacorp/employee/1
 ----
 
+Retrieve some field
+
+----
+GET /megacorp/employee/1?_source=first_name,last_name
+----
+
+Retrieve without metadata
+
+----
+GET /megacorp/employee/1?_source
+----
+
+== Update 
+
+----
+PUT /megacorp/employee/1
+{ ... }
+----
+
+* Documents in Elasticsearch are immutable. We cannot change it
+* We have to reindex or replace document instead
+* The `created` flag is set to `false`
+
+== Delete
+
+----
+DELETE /megacorp/employee/1
+----
