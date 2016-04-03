@@ -1,0 +1,28 @@
+= CRUD 
+
+----
+${HTTP_VERB} /${INDEX}/${TYPE}/${ID}
+{
+  ...
+}
+----
+
+== Create
+
+----
+PUT /megacorp/employee/1
+{
+    "first_name" : "John",
+    "last_name" :  "Smith",
+    "age" :        25,
+    "about" :      "I love to go rock climbing",
+    "interests": [ "sports", "music" ]
+}
+----
+
+== Retrieve
+
+----
+GET /megacorp/employee/1
+----
+
