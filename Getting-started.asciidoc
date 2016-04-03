@@ -3,3 +3,42 @@
 * Elasticsearch `http://localhost:9200/`
 * Kibana `http://localhost:5601/`
 * Sense `http://localhost:5601/app/sense`
+
+= Query data and Port
+
+* REST API via port 9200
+* Java API via port 9300
+
+= Document
+
+* Elasticsearch is document oriented
+* Use `JSON` as format for documents
+* It indexes the contents of each document in order to make them searchable
+
+= Compare with RDBMS
+
+[cols="2*", options="header"] 
+|===
+|RDBMS
+|Elasticsearch
+
+|Database
+|Index
+
+|Table
+|Type
+
+|Row
+|Document
+
+|Column
+|Field
+|===
+
+= Index
+
+index (noun):: is like a database in RDBMS
+index (verb):: is to store a document in an index (noun) 
+(inverted) index:: structure for improving speed of data retrieval.
+
+By default, every field in a document is indexed (has an inverted index) and thus is searchable
