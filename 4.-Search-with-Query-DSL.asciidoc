@@ -1,0 +1,11 @@
+= Query
+
+Support both GET and POST since most application don’t allow GET requests to have a request body.
+
+----
+GET /_search
+{ ... }
+
+POST /_search
+{ ... }
+----
