@@ -9,3 +9,15 @@ GET /_search
 POST /_search
 { ... }
 ----
+
+= Type of Query
+
+* Query DSL
+** For Full-Text search
+** Calculate how relevant each document is, which typically makes queries heavier than filters
+** Query results are not cachable
+
+* Filter DSL
+** For Exact value search
+** Quick to calculate 
+** Easy to cache in memory
