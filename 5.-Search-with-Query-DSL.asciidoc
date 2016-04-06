@@ -27,7 +27,7 @@ POST /_search
 == match_all
 
 ----
-GET /test/test/_search
+GET /index/type/_search
 {
   "query": {
     "match_all": {}
@@ -38,7 +38,7 @@ GET /test/test/_search
 == match
 
 ----
-GET /test/test/_search
+GET /index/type/_search
 {
   "query": {
     "match": {
@@ -53,10 +53,32 @@ GET /test/test/_search
 == term
 
 ----
-GET /test/test/_search
+GET /index/type/_search
 {
   "query": {
     "filtered": {
+      "filter": {
+        "term": {
+          "${FIELD}": "${VALUE}"
+        }
+      }
+    }
+  }
+}
+----
+
+= Combining Query
+
+----
+GET /index/type/_search
+{
+  "query": {
+    "filtered": {
+      "query": {
+        "match": {
+          "${FIELD}": "${VALUE}"
+        }
+      },
       "filter": {
         "term": {
           "${FIELD}": "${VALUE}"
