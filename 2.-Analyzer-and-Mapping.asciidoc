@@ -1,0 +1,29 @@
+= Search Type
+
+* Full-Text search
+* Exact value search
+
+= Inverted Index
+
+It is designed to allow very fast full-text searches.
+
+. Split the content field of each document into separate words (which we call terms, or tokens)
+. Create a sorted list of all the unique terms, and then list in which document each term appears.
+. Normalize the terms into a standard format, then we can find documents that contain terms that are not exactly the same as the user requested, but are similar enough to still be relevant
+
+Ref : https://www.elastic.co/guide/en/elasticsearch/guide/current/inverted-index.html
+
+= Analysis
+
+It is a process that consists of the following
+
+* Tokenizing a text into individual terms suitable for use in an inverted index
+* Normalizing these terms into a standard form to improve their searchability
+
+= Analyzer
+
+* Analysis is performed by Analyzer
+* Elasticsearch provide build in Analyzer
+* Analyzer is used when
+** When index a document, its full-text fields are analyzed into terms that are used to create the inverted index
+** When query a full-text field, the query will apply the same analyzer to the query string
