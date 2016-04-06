@@ -60,7 +60,7 @@ PUT /megacorp/employee/1
 * We have to reindex or replace document instead
 * The `created` flag is set to `false`
 
-Partial update 
+Partial update : Elasticsearch accepts a partial document as the doc parameter, which just gets merged with the existing document. Objects are merged together, existing scalar fields are overwritten, and new fields are added.
 
 ----
 POST /megacorp/employee/1/_update
