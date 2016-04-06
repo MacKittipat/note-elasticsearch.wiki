@@ -39,13 +39,7 @@ It is a process that consists of the following
 
 === Attributes
 
-* For fields other than string fields
-** `type` 
-*** `boolean`
-*** `long`
-*** `double` 
-***`date`
-* For string field. By default, Considered as full text.
+* For *string* field. By default, Considered as full text.
 ** `type`
 *** `string`
 ** `index` 
@@ -57,6 +51,12 @@ It is a process that consists of the following
 *** `whitespace`
 *** `simple`
 *** `english`
+* For fields *other* than string fields
+** `type` 
+*** `boolean`
+*** `long`
+*** `double` 
+***`date`
 
 === Update Mapping 
 
