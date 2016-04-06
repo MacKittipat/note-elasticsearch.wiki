@@ -67,6 +67,26 @@ GET /index/type/_search
 }
 ----
 
+If a `query` is not specified it defaults to using the match_all query
+
+----
+GET /index/type/_search
+{
+  "query": {
+    "filtered": {
+      "query": {
+        "match_all": {}
+      },
+      "filter": {
+        "term": {
+          "folder": "inbox"
+        }
+      }
+    }
+  }
+}
+----
+
 = Combining Query
 
 ----
