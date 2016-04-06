@@ -27,3 +27,62 @@ It is a process that consists of the following
 * Analyzer is used when
 ** When index a document, its full-text fields are analyzed into terms that are used to create the inverted index
 ** When query a full-text field, the query will apply the same analyzer to the query string
+
+= Mapping
+
+* Every document in an index has a type. 
+* Every type has its own mapping, or schema definition
+* When index a document that contains a new field, Elasticsearch will use *dynamic mapping* to try to guess the field type from the basic datatypes available in JSON
+* To view mapping `GET /${INDEX}/_mapping/${TYPE}`
+
+== Custom Mapping
+
+=== Attributes
+
+* For fields other than string fields
+** `type` 
+*** `boolean`
+*** `long`
+*** `double` 
+***`date`
+* For string field. By default, Considered as full text.
+** `type`
+*** `string`
+** `index` 
+*** `analyzed` (default) : Index this field as full text
+*** `not_analyzed` : Index the value exactly as specified. Searchable
+*** `no` : Don’t index. This field will not be searchable
+** `analyzer`
+*** `standard` (default)
+*** `whitespace`
+*** `simple`
+*** `english`
+
+=== Update Mapping 
+
+Example : 
+
+----
+PUT /gb 
+{
+  "mappings": {
+    "tweet" : {
+      "properties" : {
+        "tweet" : {
+          "type" :    "string",
+          "analyzer": "english"
+        },
+        "date" : {
+          "type" :   "date"
+        },
+        "name" : {
+          "type" :   "string"
+        },
+        "user_id" : {
+          "type" :   "long"
+        }
+      }
+    }
+  }
+}
+----
