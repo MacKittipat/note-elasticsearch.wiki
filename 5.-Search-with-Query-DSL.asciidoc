@@ -19,7 +19,8 @@ POST /_search
 
 * Filter DSL
 ** For Exact value search
-** Quick to calculate 
+** Quick to search 
+** No calculate score. `_score` will be `1`
 ** Easy to cache in memory
 
 = Query DSL
