@@ -56,7 +56,7 @@ It is a process that consists of the following
 *** `boolean`
 *** `long`
 *** `double` 
-***`date`
+*** `date`
 
 === Update Mapping 
 
