@@ -46,7 +46,7 @@ GET /megacorp/employee/1?_source=first_name,last_name
 Retrieve without metadata
 
 ----
-GET /megacorp/employee/1?_source
+GET /megacorp/employee/1/_source
 ----
 
 == Update 
