@@ -11,8 +11,8 @@
 
 = Document
 
-* Elasticsearch is document oriented
 * Use `JSON` as format for documents
+* Elasticsearch is document oriented.  It stores entire objects or documents
 * It indexes the contents of each document in order to make them searchable
 
 = Compare with RDBMS
