@@ -2,7 +2,7 @@
 
 * Elasticsearch `http://localhost:9200/`
 * Kibana `http://localhost:5601/`
-* Sense `http://localhost:5601/app/sense`
+* Sense 
 
 = Query data and Port
 
