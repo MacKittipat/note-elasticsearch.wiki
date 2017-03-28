@@ -21,7 +21,7 @@ POST /megacorp/employee/
 { ... }
 ----
 
-Make sure that document will be created instead of update it
+Make sure that document will be created instead of update it. Elasticsearch will return error if document already exist.
 
 ----
 PUT /megacorp/employee/1?op_type=create
